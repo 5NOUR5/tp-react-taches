@@ -1,5 +1,16 @@
-function App() {
-  return <h1>Bonjour React !</h1>
-}
+import Entete from './components/Entete.jsx'
+import ListeTaches from './components/ListeTaches.jsx'
+import Pied from './components/Pied.jsx'
 
-export default App
+export default function App() {
+  return (
+    <div className="app">
+      <Entete />
+      <section className="carte">
+        <h2>Ma liste</h2>
+        <ListeTaches />
+      </section>
+      <Pied />
+    </div>
+  )
+}
