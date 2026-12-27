@@ -1,7 +1,5 @@
 # Mes tâches
 
-**LAHRACH Nour** · Big Data & Cloud Computing · ENSET Mohammedia
-
 TP 03 du module *XML, Frameworks et NoSQL* — [Énoncé du TP](ENONCE.md)
 
 Cette application React permet de suivre ses tâches, de filtrer la liste et de voir combien de tâches restent à faire. Le titre de l’onglet affiche ce nombre, même lorsque la liste est filtrée.

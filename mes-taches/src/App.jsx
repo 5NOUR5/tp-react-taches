@@ -88,7 +88,7 @@ export default function App() {
       <Carte titre="Statistiques">
         <Statistiques taches={taches} />
       </Carte>
-      <Pied auteur="LAHRACH Nour" />
+      <Pied />
     </div>
   )
 }
