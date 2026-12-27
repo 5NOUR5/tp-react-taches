@@ -1,3 +1,6 @@
+import FormulaireAjout from './components/FormulaireAjout.jsx'
+import Filtres from './components/Filtres.jsx'
+import Statistiques from './components/Statistiques.jsx'
 import { useState } from 'react'
 import Compteur from './components/Compteur.jsx'
 import Entete from './components/Entete.jsx'
@@ -15,6 +18,18 @@ const TACHES_INITIALES = [
 export default function App() {
   const [taches, setTaches] = useState(TACHES_INITIALES)
 
+  const [filtre, setFiltre] = useState('toutes')
+
+  const tachesVisibles = taches.filter((tache) => {
+    if (filtre === 'actives') return !tache.terminee
+    if (filtre === 'terminees') return tache.terminee
+    return true
+  })
+
+  function ajouterTache(titre) {
+    setTaches([...taches, { id: Date.now(), titre, terminee: false }])
+  }
+
   function basculerTache(id) {
     setTaches(taches.map((tache) =>
       tache.id === id ? { ...tache, terminee: !tache.terminee } : tache
@@ -31,8 +46,15 @@ export default function App() {
       <Carte titre="Compteur">
         <Compteur />
       </Carte>
+      <Carte titre="Nouvelle tâche">
+        <FormulaireAjout onAjouter={ajouterTache} />
+      </Carte>
       <Carte titre="Ma liste">
-        <ListeTaches taches={taches} onBasculer={basculerTache} onSupprimer={supprimerTache} />
+        <Filtres filtre={filtre} onChanger={setFiltre} />
+        <ListeTaches taches={tachesVisibles} onBasculer={basculerTache} onSupprimer={supprimerTache} />
+      </Carte>
+      <Carte titre="Statistiques">
+        <Statistiques taches={taches} />
       </Carte>
       <Pied auteur="LAHRACH Nour" />
     </div>
